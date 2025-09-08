@@ -1,0 +1,104 @@
+@import "colors.css";
+
+/* ____ Global Styles ____ */
+window#waybar {
+    background: @background;
+}
+
+/* base text/icon style */
+* {
+    font-family: "FantasqueSansM Nerd Font";
+    font-size: 16px;
+    border-radius: 10px;
+    padding: 0;
+    margin: 0;
+}
+
+/* ____ Common Module Style ____ */
+#clock,
+#battery,
+#network,
+#pulseaudio,
+#workspaces,
+#custom-shutdown,
+#custom-menu,
+#mpris {
+    color: @on_primary_container;
+    padding: 5px 10px;
+    background: @primary_container;
+    transition: background 300ms cubic-bezier(0.38, 1.21, 0.22, 1);
+}
+
+#workspaces {
+    margin: 5px 0;
+}
+
+#workspaces button {
+    color: currentColor;
+}
+
+#clock:hover,
+#battery:hover,
+#network:hover,
+#workspaces:hover,
+#pulseaudio:hover,
+#custom-shutdown:hover,
+#custom-menu:hover {
+    background: @primary;
+    color: @on_primary;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ____ Custom Menu ____ */
+#custom-menu {
+    font-size: 20px;
+    padding: 5px 13px 5px 10px;
+    margin: 5px 0px 5px 5px;
+    background: @primary_container;
+    color: @on_primary_container;
+}
+
+/* ____ Module Margins / Layout ____ */
+#battery {
+    margin: 5px 0px;
+    border-radius: 10px 0px 0px 10px;
+}
+
+#network {
+    margin: 5px 0;
+    border-radius: 0px;
+}
+
+#pulseaudio {
+    margin: 5px 0px;
+    border-radius: 0px 10px 10px 0px;
+}
+
+#clock {
+    margin: 5px 0px;
+}
+
+#taskbar button {
+    margin: 0px 2.5px;
+}
+
+/* ____ Shutdown Button ____ */
+#custom-shutdown {
+    margin: 5px 5px 5px 0px;
+    padding: 5px 7px 5px 10px;
+}
+#custom-shutdown:hover {
+    background: @error_container;
+    color: @error;
+}
+
+/* ____ Battery States ____ */
+#battery.critical {
+    background: @error_container;
+    color: @error;
+}
+
+#battery.warning {
+    background: @tertiary_container;
+    color: @tertiary;
+}

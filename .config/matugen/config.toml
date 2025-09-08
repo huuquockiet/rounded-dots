@@ -1,0 +1,14 @@
+[config]
+# optional global settings
+mode = "light" # or "light"
+
+# Define one template called "css"
+[templates.css]
+input_path = "~/.config/matugen/base.css"
+output_path = "~/.config/waybar/colors.css"
+format = "hex"
+
+[templates.css2]
+input_path = "~/.config/matugen/base2.css"
+output_path = "~/.floorp/colors.css"
+format = "hex"

@@ -1,0 +1,92 @@
+{
+  "layer": "top",
+  "height": 42,
+  "spacing": 3,
+  "position": "bottom",
+
+  "margin-top": 0,
+  "margin-right": 5,
+  "margin-bottom": 5,
+  "margin-left": 5,
+
+  "modules-left": ["custom/menu", "hyprland/workspaces"],
+  "modules-center": ["wlr/taskbar"],
+  "modules-right": [
+    "battery",
+    "network",
+    "pulseaudio",
+    "clock",
+    "custom/shutdown",
+  ],
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "sort-by-number": true,
+    "format-icons": {
+      "1": " ",
+      "2": " ",
+      "3": " ",
+      "4": " ",
+      "5": " ",
+      "urgent": " ",
+      "active": " ",
+      "default": " ",
+    },
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+    },
+  },
+
+  "clock": {
+    "format": "{:%a %d %b, %I:%M %p}",
+    "tooltip": false,
+  },
+
+  "battery": {
+    "format": "  {capacity}%",
+    "interval": 5,
+    "tooltip": false,
+    "on-double-click": "pkill waybar && waybar",
+    "states": {
+      "warning": 20,
+      "critical": 10,
+    },
+  },
+
+  "network": {
+    "format-wifi": " ",
+    "format-ethernet": "󰈀 ",
+    "format-disconnected": "󰤯 ",
+    "tooltip": false,
+  },
+
+  "pulseaudio": {
+    "format": "󰕾 {volume}%",
+    "format-bluetooth": "󰕾 {volume}%",
+    "scroll-step": 5,
+    "max-volume": 150,
+    "on-click": "pavucontrol",
+    "tooltip": true,
+  },
+
+  "custom/shutdown": {
+    "format": " ",
+    "on-click": "wlogout",
+  },
+
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 36,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+  },
+
+  "custom/menu": {
+    "format": "",
+    "on-click": "rofi -show drun",
+  },
+}

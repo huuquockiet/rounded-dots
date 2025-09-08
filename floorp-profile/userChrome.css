@@ -1,0 +1,297 @@
+@import "colors.css";
+@import "icons.css";
+
+/* ====== Variables ====== */
+:root {
+    --toolbox-bgcolor: var(--background) !important;
+    --tab-radius: 12px;
+    --tab-min-height: 35px !important;
+    --tab-toolbar-navbar-overlap: 0px !important;
+}
+
+/* ====== Main Browser Background ====== */
+:root:not([inDOMFullscreen="true"]):not([drawtitle]) {
+    #browser {
+        background: var(--toolbox-bgcolor) !important;
+    }
+
+    #browser:not([data-is-child="true"]) #tabbrowser-tabbox {
+        border-radius: var(--tab-radius) !important;
+        margin: 2px 8px 8px !important;
+
+        .browserSidebarContainer {
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1) !important;
+            border-radius: var(--tab-radius) !important;
+            overflow: hidden !important;
+
+            &:has(.devtools-toolbox-side-iframe) {
+                .browserContainer browser {
+                    border-radius: var(--tab-radius) 0 0 var(--tab-radius) !important;
+                }
+                .devtools-toolbox-side-iframe {
+                    border-radius: 0 var(--tab-radius) var(--tab-radius) 0 !important;
+                }
+            }
+        }
+    }
+
+    #tabbrowser-tabpanels {
+        border-radius: var(--tab-radius) !important;
+    }
+}
+
+/* ====== Tabs ====== */
+#tabbrowser-tabs {
+    background: color-mix(
+        in srgb,
+        var(--primary_container) 60%,
+        transparent
+    ) !important;
+    border-left-width: 0 !important;
+    border-radius: var(--tab-radius) !important;
+    margin: 2px 0 0 8px !important;
+    padding-top: 5px !important;
+}
+
+#TabsToolbar {
+    height: var(--tab-min-height) !important;
+}
+
+.tab-background {
+    border-radius: var(--tab-radius) !important;
+    margin: 2px 8px !important;
+}
+
+.tab-content {
+    padding: 0 17px !important;
+}
+
+.tabbrowser-tab {
+    position: relative !important;
+    padding: 0 !important;
+    animation: appear 200ms ease;
+}
+
+.tabbrowser-tab:not([selected]) {
+    opacity: 0.7;
+    color: var(--on_primary_container) !important;
+}
+
+.tab-content[selected] {
+    color: var(--on_primary) !important;
+}
+
+.tab-background[selected] {
+    background: var(--primary) !important;
+    box-shadow: 0 1px 5px var(--primary) !important;
+}
+
+.tabbrowser-tab[selected] .tab-icon-image {
+    animation: pop2 400ms ease-out !important;
+}
+
+#tabs-newtab-button {
+    margin-top: 5px !important;
+    color: var(--on_primary_container) !important;
+    border-radius: var(--tab-radius) !important;
+}
+
+/* Tab close button */
+.tab-close-button.close-icon {
+    border-radius: var(--tab-radius) !important;
+    transition: scale 150ms ease-out !important;
+}
+.tab-close-button.close-icon:hover {
+    scale: 1.2;
+}
+.tab-close-button.close-icon:active {
+    scale: 0.9;
+}
+
+/* ====== Toolbar Buttons ====== */
+#TabsToolbar-customization-target > toolbarbutton {
+    border-radius: var(--tab-radius) !important;
+    background: rgba(0, 0, 0, 0.07);
+    margin: 7px 7px 5px 0 !important;
+}
+
+#nav-bar {
+    margin: 2px 4px 0 !important;
+    background: transparent !important;
+    border-top-width: 0 !important;
+}
+
+#TabsToolbar-customization-target {
+    margin: 1px 8px 0 8px !important;
+}
+
+#nav-bar-customization-target > toolbarbutton .toolbarbutton-icon,
+#nav-bar-customization-target > toolbarbutton .toolbarbutton-badge-stack,
+#PanelUI-menu-button .toolbarbutton-badge-stack,
+#reload-button .toolbarbutton-icon {
+    background: var(--primary_container) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+#nav-bar-customization-target > toolbarbutton,
+#PanelUI-menu-button,
+#reload-button {
+    scale: 1;
+    transition: scale 70ms ease-out;
+}
+#nav-bar-customization-target > toolbarbutton:active,
+#PanelUI-menu-button:active,
+#reload-button:active {
+    scale: 0.8;
+}
+
+/* ====== URL Bar ====== */
+#urlbar {
+    position: relative !important;
+}
+#urlbar-background,
+#urlbar-results div,
+#urlbar-searchmode-switcher,
+#tracking-protection-icon-container,
+#identity-icon-box,
+#identity-permission-box,
+#page-action-buttons hbox {
+    border-radius: var(--tab-radius) !important;
+}
+
+#urlbar:not([open]) #urlbar-background {
+    background: none !important;
+}
+
+#urlbar:not([open]) .urlbar-input-container {
+    color: var(--on_background) !important;
+}
+
+#urlbar:not([open]):before,
+#urlbar:not([open]):after {
+    content: "";
+    height: 60%;
+    width: 1px;
+    background: rgba(0, 0, 0, 0.2);
+    position: absolute;
+    top: 20%;
+}
+#urlbar:not([open]):before {
+    left: -1px;
+}
+#urlbar:not([open]):after {
+    right: -1px;
+}
+
+/* URL results animation */
+#urlbar-results .urlbarView-row {
+    animation: bounceSlide 0.55s ease-in forwards;
+    animation-fill-mode: both;
+    opacity: 1;
+}
+#urlbar-results .urlbarView-row:nth-child(1) {
+    animation-delay: 0s;
+}
+#urlbar-results .urlbarView-row:nth-child(2) {
+    animation-delay: 0.1s;
+}
+#urlbar-results .urlbarView-row:nth-child(3) {
+    animation-delay: 0.2s;
+}
+#urlbar-results .urlbarView-row:nth-child(4) {
+    animation-delay: 0.3s;
+}
+#urlbar-results .urlbarView-row:nth-child(5) {
+    animation-delay: 0.4s;
+}
+#urlbar-results .urlbarView-row:nth-child(6) {
+    animation-delay: 0.5s;
+}
+#urlbar-results .urlbarView-row:nth-child(7) {
+    animation-delay: 0.6s;
+}
+#urlbar-results .urlbarView-row:nth-child(8) {
+    animation-delay: 0.7s;
+}
+#urlbar-results .urlbarView-row:nth-child(9) {
+    animation-delay: 0.8s;
+}
+#urlbar-results .urlbarView-row:nth-child(10) {
+    animation-delay: 0.9s;
+}
+#urlbar-results .urlbarView-row:nth-child(11) {
+    animation-delay: 1s;
+}
+#urlbar-results .urlbarView-row:nth-child(12) {
+    animation-delay: 1.1s;
+}
+
+/* ====== Status Bar ====== */
+#nora-statusbar {
+    background: var(--toolbox-bgcolor) !important;
+    padding: 2px 8px !important;
+}
+
+/* ====== Animations ====== */
+@keyframes bouncePop {
+    0% {
+        transform: scale(0.95);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+panel[panelopen="true"],
+menupopup[panelopen="true"] {
+    animation: bouncePop 300ms ease-out !important;
+}
+
+@keyframes pop2 {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.4);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes bounceSlide {
+    0% {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    40% {
+        opacity: 1;
+        transform: translateX(10px);
+    }
+    70% {
+        transform: translateX(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.tools-and-extensions.actions-list {
+    color: var(--on_primary_container) !important;
+}
